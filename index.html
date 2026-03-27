@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yet Still I Rise</title>
+  <style>
+    :root{
+      --cream:#f7f2e9;
+      --gold:#c9a44b;
+      --gold-dark:#a8862f;
+      --text:#3b3b3b;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Georgia', serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #fff, var(--cream));
+    }
+    header{
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #eee;
+      position:sticky; top:0; background:#fff; z-index:5;
+    }
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:var(--gold-dark);
+      letter-spacing:1px;
+    }
+    .tagline{
+      font-size:12px;
+      color:#888;
+    }
+    .hero{
+      padding:40px 20px;
+      text-align:center;
+      background:linear-gradient(180deg, var(--cream), #fff);
+    }
+    .hero h1{
+      font-size:40px;
+      color:var(--gold-dark);
+      margin-bottom:10px;
+    }
+    .hero p{font-style:italic}
+    .container{padding:20px; max-width:1000px; margin:auto;}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+    .card{
+      background:var(--card);
+      padding:16px;
+      border-radius:16px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    }
+    .card h3{margin-top:0; color:var(--gold-dark)}
+    button{
+      background:var(--gold);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    input, textarea{
+      width:100%;
+      margin-bottom:10px;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid #ddd;
+    }
+    .admin{
+      margin-top:30px;
+      padding:20px;
+      background:#fff;
+      border-radius:16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Yet Still I Rise</div>
+    <div class="tagline">Rising through Christ daily</div>
+  </div>
+  <button onclick="toggleAdmin()">Admin</button>
+</header>
+
+<section class="hero">
+  <h1>Yet Still I Rise</h1>
+  <p>Rising through Christ daily</p>
+</section>
+
+<div class="container">
+  <div id="posts" class="grid"></div>
+
+  <div id="adminPanel" class="admin" style="display:none;">
+    <h2>Add Devotional</h2>
+    <input id="title" placeholder="Title"/>
+    <input id="scripture" placeholder="Scripture"/>
+    <textarea id="explanation" placeholder="Explanation"></textarea>
+    <textarea id="prayer" placeholder="Prayer"></textarea>
+    <textarea id="affirmation" placeholder="Affirmation"></textarea>
+    <textarea id="declaration" placeholder="Declaration"></textarea>
+    <button onclick="addPost()">Add Post</button>
+  </div>
+</div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem('devotionals') || '[]');
+
+function render(){
+  const container = document.getElementById('posts');
+  container.innerHTML = '';
+  posts.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `
+      <h3>${p.title}</h3>
+      <small>${p.scripture}</small>
+      <p><b>Explanation:</b> ${p.explanation}</p>
+      <p><b>Prayer:</b> ${p.prayer}</p>
+      <p><b>Affirmation:</b> ${p.affirmation}</p>
+      <p><b>Declaration:</b> ${p.declaration}</p>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function addPost(){
+  const p = {
+    title:document.getElementById('title').value,
+    scripture:document.getElementById('scripture').value,
+    explanation:document.getElementById('explanation').value,
+    prayer:document.getElementById('prayer').value,
+    affirmation:document.getElementById('affirmation').value,
+    declaration:document.getElementById('declaration').value
+  };
+  posts.unshift(p);
+  localStorage.setItem('devotionals', JSON.stringify(posts));
+  render();
+}
+
+function toggleAdmin(){
+  const pass = prompt("Enter admin password:");
+  if(pass === "rise123"){
+    const panel = document.getElementById('adminPanel');
+    panel.style.display = panel.style.display === 'none' ? 'block':'none';
+  } else {
+    alert("Incorrect password");
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
